@@ -77,10 +77,8 @@ const startServer = async () => {
     console.log('Database connection established successfully');
 
 
-    if (NODE_ENV === 'development') {
-      await db.sequelize.sync({ alter: false });
-      console.log('Database models synced');
-    }
+    await db.sequelize.sync({ alter: false });
+    console.log('Database models synced');
 
   
     app.listen(PORT, '0.0.0.0', () => {
